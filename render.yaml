@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ofi-ciwidey-thermal-queue
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production

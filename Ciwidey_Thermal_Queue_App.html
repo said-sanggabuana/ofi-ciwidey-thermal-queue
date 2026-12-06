@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113525">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Antrian Thermal Ciwidey — Premi AAA 2025</title>
+<style>
+  :root {
+    --bg: #F5F6F3;
+    --surface: #FFFFFF;
+    --surface-subtle: #EEF1EC;
+    --ink: #121714;
+    --ink-muted: #4A554E;
+    --border: #D3DBD5;
+    --border-strong: #AAB6AE;
+    --primary: #113525;
+    --primary-hover: #0B251A;
+    --primary-tint: #E9F3ED;
+    --primary-ink: #113525;
+    --warn-bg: #FEF6E7;
+    --warn-border: #E5C17A;
+    --warn-ink: #7A4B06;
+    --ok-bg: #E9F5EE;
+    --ok-border: #A8D5BA;
+    --ok-ink: #14532D;
+    --danger: #991B1B;
+    --danger-tint: #FEF2F2;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(18, 23, 20, 0.05), 0 4px 12px rgba(18, 23, 20, 0.04);
+    --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    --ticket-width: 58mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  ::selection {
+    background: #113525;
+    color: #FFFFFF;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--primary);
+  }
+
+  button, input, select {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #C2CBC5; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9CA9A0; }
+
+  .hidden { display: none !important; }
+
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 18px 44px;
+  }
+
+  /* Top operational header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .segmented button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+    white-space: nowrap;
+  }
+
+  .segmented button:hover { color: var(--ink); }
+
+  .segmented button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(18, 23, 20, 0.08);
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    min-height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .pill-btn:hover { background: var(--surface-subtle); }
+
+  .pill-btn.live {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-ink);
+  }
+
+  .pill-btn.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-ink);
+  }
+
+  .pill-btn[aria-expanded="true"] {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .pill-btn.live .dot { background: #15803D; }
+  .pill-btn.warn .dot { background: #B45309; }
+
+  /* Mode navigation bar */
+  .mode-bar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 4px;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mode-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    min-height: 42px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .mode-tabs button:hover { color: var(--ink); }
+
+  .mode-tabs button[aria-pressed="true"] {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .live-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-weight: 600;
+  }
+
+  .summary-chip strong {
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    color: var(--primary-ink);
+  }
+
+  /* Live status strip */
+  .status-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 0.88rem;
+  }
+
+  .status-banner.error {
+    background: var(--danger-tint);
+    border-color: #E5B4B4;
+  }
+
+  .status-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .status-banner.error .status-dot { background: var(--danger); }
+
+  .shortcut-hint {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+  }
+
+  /* Printer Configuration Panel (collapsible inline, tablet-friendly) */
+  .config-panel {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .config-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .config-head h2 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+  }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  .cfg-group-title {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .conn-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .conn-opt {
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 11px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: background-color 130ms ease, border-color 130ms ease;
+  }
+
+  .conn-opt:hover { background: var(--surface-subtle); }
+
+  .conn-opt[aria-pressed="true"] {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .conn-opt-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .conn-opt-desc {
+    font-size: 0.77rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .conn-detail-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+
+  .conn-detail-box p { margin: 0 0 8px; color: var(--ink); max-width: 68ch; }
+  .conn-detail-box p:last-child { margin-bottom: 0; }
+
+  .conn-detail-box ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: var(--ink);
+  }
+
+  .conn-detail-box li { margin-bottom: 4px; }
+
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .text-input, .select-input {
+    height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 0 10px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .text-input {
+    flex: 1;
+    min-width: 190px;
+    font-family: var(--font-mono);
+  }
+
+  .settings-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--surface-subtle);
+  }
+
+  .setting-item:last-of-type { border-bottom: 0; }
+
+  .setting-item label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .setting-hint {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .cfg-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .warn-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+    font-size: 0.8rem;
+  }
+
+  /* Primary unified workstation */
+  .workstation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 310px);
+    gap: 18px;
+    margin-top: 16px;
+    align-items: start;
+  }
+
+  .fo-stage {
+    max-width: 600px;
+    margin: 16px auto 0;
+  }
+
+  .queue-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .queue-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .queue-head h2 {
+    margin: 0;
+    font-size: 1.14rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary-ink);
+  }
+
+  .queue-meta {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count-pill {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    background: var(--primary-tint);
+    color: var(--primary-ink);
+  }
+
+  /* Queue readout block */
+  .token-readout {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 8px;
+    text-align: center;
+  }
+
+  .token-readout-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .token-readout-code {
+    font-family: var(--font-mono);
+    font-size: clamp(3rem, 6vw, 4.1rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  .token-readout-last {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Queue telemetry row (serving / waiting / printed) */
+  .queue-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qm-cell {
+    background: var(--surface-subtle);
+    border-radius: 7px;
+    padding: 8px 6px;
+  }
+
+  .qm-lbl {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .qm-val {
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .qm-val.waiting-hot { color: var(--warn-ink); }
+
+  /* Primary touch buttons */
+  .btn-print-main {
+    width: 100%;
+    min-height: 56px;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 140ms ease, transform 90ms ease;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-print-main:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-print-main:active { transform: translateY(1px); }
+  .btn-print-main:disabled { opacity: 0.6; cursor: wait; }
+
+  /* Secondary / manual adjustment row */
+  .manual-section {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-sec {
+    flex: 1;
+    min-width: 110px;
+    min-height: 42px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 130ms ease, border-color 130ms ease;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-sec:hover:not(:disabled) {
+    background: var(--surface-subtle);
+    border-color: var(--ink-muted);
+  }
+
+  .btn-sec:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    color: var(--danger);
+    border-color: #E5B4B4;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-tint);
+    border-color: var(--danger);
+  }
+
+  .manual-edit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .manual-edit-row label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .step-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .step-btn:hover { background: var(--surface-subtle); }
+
+  .num-input {
+    width: 78px;
+    height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-apply {
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-apply:hover { background: #E0E6E2; }
+
+  /* FO toolbar */
+  .fo-toolbar {
+    margin-top: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fo-toolbar-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Utility panel (live ticket preview + print log) */
+  .util-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .util-panel.log-panel {
+    margin-top: 18px;
+  }
+
+  .util-panel h3 {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .preview-stage {
+    background: var(--surface-subtle);
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Thermal ticket visual (shared between live preview and browser print) */
+  .thermal-ticket {
+    width: 58mm;
+    min-height: 50mm;
+    background: #FFFFFF;
+    color: #000000;
+    padding: 3mm 4mm 2mm 4mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5mm;
+    text-align: center;
+    font-family: Arial, "Segoe UI", sans-serif;
+    box-shadow: 0 2px 8px rgba(18, 23, 20, 0.12);
+  }
+
+  .thermal-ticket.width-80 { width: 80mm; }
+
+  .tt-org { font-size: 7pt; font-weight: 700; letter-spacing: 0.3px; }
+  .tt-lbl { font-size: 7.4pt; font-weight: 700; letter-spacing: 0.9px; margin-top: 0.5mm; }
+  .tt-code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 32pt;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 1px;
+    border-top: 1.3pt solid #000000;
+    border-bottom: 1.3pt solid #000000;
+    width: 100%;
+    padding: 2mm 0;
+  }
+  .tt-code.scale-2 { font-size: 24pt; }
+  .tt-code.scale-4 { font-size: 38pt; }
+  .tt-meta { font-size: 7.4pt; font-weight: 700; }
+  .tt-note { font-size: 6.4pt; font-weight: 600; }
+  .tt-cut { font-size: 6pt; font-weight: 700; letter-spacing: 0.2px; width: 100%; }
+
+  /* Recent print history table */
+  .log-empty {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    padding: 14px 0;
+  }
+
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .log-table th {
+    text-align: left;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .log-table td {
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--surface-subtle);
+    vertical-align: middle;
+  }
+
+  .log-code {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .log-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-tint);
+    color: var(--primary-ink);
+  }
+
+  .log-tag.reprint { background: var(--surface-subtle); color: var(--ink-muted); }
+
+  .log-reprint-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .log-reprint-btn:hover { background: var(--surface-subtle); }
+
+  .icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* Print-only thermal ticket stage */
+  #print-stage { display: none; }
+
+  @media (max-width: 860px) {
+    .config-grid { grid-template-columns: 1fr; }
+    .workstation-grid { grid-template-columns: 1fr; }
+    .shortcut-hint { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .app-shell { padding: 12px 12px 36px; }
+    .conn-options { grid-template-columns: 1fr; }
+    .mode-tabs { width: 100%; }
+    .mode-tabs button { flex: 1; justify-content: center; }
+  }
+
+  @media print {
+    @page { size: 58mm 50mm; margin: 0; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+      width: var(--ticket-width) !important;
+    }
+    .app-shell { display: none !important; }
+    #print-stage {
+      display: block !important;
+      margin: 0;
+      padding: 0;
+    }
+    #print-stage .thermal-ticket {
+      box-shadow: none !important;
+      width: var(--ticket-width) !important;
+      min-height: 48mm !important;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+  }
+</style>
+<style id="dynamic-page-size">@page { size: 58mm 50mm; margin: 0; }</style>
+</head>
+<body>
+
+<main class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Antrian Thermal Ciwidey — Premi AAA 2025</h1>
+      <p>Antrian tunggal tanpa pemisahan meja · Cetak thermal 58mm/80mm &amp; sinkron live</p>
+    </div>
+
+    <div class="controls-bar">
+      <button type="button" class="pill-btn" id="btn-sync-status" title="Klik untuk sinkronisasi ulang antrian dari server">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="sync-status-text">Menghubungkan...</span>
+      </button>
+
+      <button type="button" class="pill-btn" id="btn-printer-config" aria-expanded="false" aria-controls="printer-config-panel">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span id="printer-pill-text">Printer: RawBT</span>
+      </button>
+
+      <div class="segmented" role="group" aria-label="Pilih Hari Distribusi Ciwidey">
+        <button type="button" id="btn-day1" aria-pressed="true">Hari 1 · 07 Des</button>
+        <button type="button" id="btn-day2" aria-pressed="false">Hari 2 · 08 Des</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mode-bar" aria-label="Mode Tablet FO">
+    <div class="mode-tabs" role="group" aria-label="Pilih Peran Perangkat">
+      <button type="button" id="mode-print-btn" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Cetak (Zona 0)</span>
+      </button>
+      <button type="button" id="mode-fo-btn" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>FO Panggil Antrian</span>
+      </button>
+    </div>
+
+    <div class="live-summary" aria-label="Ringkasan Antrian Aktif">
+      <span class="summary-chip">Dilayani: <strong id="sum-serve">--</strong> / Tercetak: <strong id="sum-last">--</strong></span>
+    </div>
+  </nav>
+
+  <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+    <div class="status-text">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-msg">Siap mencetak token antrian Ciwidey.</span>
+    </div>
+    <div class="shortcut-hint" id="shortcut-hint">Pintasan: <kbd>Spasi</kbd> atau <kbd>Enter</kbd> Cetak Berikutnya</div>
+  </div>
+
+  <!-- Collapsible Thermal Printer Configuration Panel -->
+  <section class="config-panel hidden" id="printer-config-panel" aria-label="Konfigurasi Printer Thermal">
+    <div class="config-head">
+      <h2>Konfigurasi Printer Thermal (Disimpan per Perangkat)</h2>
+      <button type="button" class="btn-apply" id="btn-close-config">Tutup</button>
+    </div>
+
+    <div class="config-grid">
+      <div>
+        <h3 class="cfg-group-title">Metode Koneksi Printer</h3>
+        <div class="conn-options" role="group" aria-label="Pilih Metode Koneksi Printer">
+          <button type="button" class="conn-opt" data-conn="rawbt" aria-pressed="true">
+            <span class="conn-opt-title">Bluetooth Android (RawBT)</span>
+            <span class="conn-opt-desc">Rekomendasi RPP02N Classic BT · 1 klik cetak langsung dari tablet Android</span>
+          </button>
+          <button type="button" class="conn-opt" data-conn="ble" aria-pressed="false">
+            <span class="conn-opt-title">Web Bluetooth (BLE Langsung)</span>
+            <span class="conn-opt-desc">Chrome Android (HTTPS) tanpa aplikasi tambahan · khusus printer BLE</span>
+          </button>
+          <button type="button" class="conn-opt" data-conn="bridge" aria-pressed="false">
+            <span class="conn-opt-title">Server Laptop Wi-Fi (Bridge)</span>
+            <span class="conn-opt-desc">Kirim ke printer RPP02N yang terpasang di laptop via Wi-Fi/Hotspot</span>
+          </button>
+          <button type="button" class="conn-opt" data-conn="browser" aria-pressed="false">
+            <span class="conn-opt-title">Browser Print / Sistem</span>
+            <span class="conn-opt-desc">Dialog cetak standar Android Print Service / AirPrint / PC</span>
+          </button>
+        </div>
+
+        <div class="conn-detail-box" id="conn-detail-rawbt">
+          <p><strong>Setup cepat RPP02N di Tablet Android (sekali saja):</strong></p>
+          <ol>
+            <li>Nyalakan printer <strong>RPP02N</strong>, lalu pair di Bluetooth tablet (PIN biasanya <code>0000</code> atau <code>1234</code>).</li>
+            <li>Pasang aplikasi gratis <strong>RawBT Print Service</strong> dari Google Play Store, buka RawBT &rarr; <strong>Settings &rarr; Connection: Bluetooth &rarr; pilih RPP02N</strong>.</li>
+            <li>Kembali ke halaman ini lalu klik <strong>Cetak Test</strong> di kanan. Struk keluar langsung dalam &lt; 1 detik.</li>
+          </ol>
+        </div>
+
+        <div class="conn-detail-box hidden" id="conn-detail-ble">
+          <p id="ble-status-line">Belum terhubung ke printer BLE. Klik tombol di bawah untuk memilih printer Bluetooth dari Chrome Android.</p>
+          <div class="field-row">
+            <button type="button" class="btn-sec" id="btn-ble-connect" style="flex:0 0 auto;">Hubungkan Printer BLE</button>
+            <button type="button" class="btn-sec btn-danger hidden" id="btn-ble-disconnect" style="flex:0 0 auto;">Putuskan</button>
+            <label for="cfg-ble-chunk" style="font-size:0.8rem; color:var(--ink-muted);">Paket BLE:</label>
+            <select id="cfg-ble-chunk" class="select-input">
+              <option value="20">20 byte (Paling stabil)</option>
+              <option value="64">64 byte (Standar)</option>
+              <option value="100">100 byte (Cepat)</option>
+            </select>
+          </div>
+          <div class="warn-note hidden" id="ble-unsupported-warn">
+            Browser ini tidak mendukung Web Bluetooth. Gunakan <strong>Chrome di Android (HTTPS)</strong> atau pilih mode <strong>Bluetooth Android (RawBT)</strong>.
+          </div>
+        </div>
+
+        <div class="conn-detail-box hidden" id="conn-detail-bridge">
+          <p>Arahkan ke alamat server lokal <code>Start_Ciwidey_Thermal_App.bat</code> pada laptop yang tersambung ke RPP02N:</p>
+          <div class="field-row">
+            <input type="url" id="cfg-bridge-url" class="text-input" placeholder="http://192.168.1.10:8765" autocomplete="off">
+            <button type="button" class="btn-apply" id="btn-bridge-test">Cek Koneksi</button>
+          </div>
+          <p id="bridge-diag-text" style="margin-top:8px; font-size:0.8rem; color:var(--ink-muted);">Status bridge belum dicek.</p>
+          <div class="warn-note hidden" id="bridge-mixed-warn">
+            Halaman ini dibuka lewat HTTPS. Browser tablet dapat memblokir akses ke alamat <code>http://</code> LAN lokal. Untuk cetak dari tablet via HTTPS, gunakan <strong>RawBT</strong> atau <strong>Web Bluetooth</strong> — atau buka langsung URL LAN laptop.
+          </div>
+        </div>
+
+        <div class="conn-detail-box hidden" id="conn-detail-browser">
+          <p>Menggunakan dialog cetak bawaan tablet/browser. Pastikan ukuran kertas diset ke <strong>58mm / 80mm</strong>, Margin <strong>None</strong>, dan Scale <strong>100%</strong>.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="cfg-group-title">Setelan Kertas &amp; ESC/POS</h3>
+        <div class="settings-rows">
+          <div class="setting-item">
+            <label for="cfg-paper-width">Lebar Kertas Thermal<span class="setting-hint">RPP02N menggunakan 58mm</span></label>
+            <select id="cfg-paper-width" class="select-input">
+              <option value="58">58mm (32 kolom)</option>
+              <option value="80">80mm (48 kolom)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label for="cfg-font-scale">Ukuran Nomor Antrian<span class="setting-hint">Skala ESC/POS pada struk</span></label>
+            <select id="cfg-font-scale" class="select-input">
+              <option value="2">Sedang (2x)</option>
+              <option value="3">Besar (3x · Default)</option>
+              <option value="4">Sangat Besar (4x)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label for="cfg-feed-lines">Jarak Sobek (Feed Akhir)<span class="setting-hint">Tambah baris jika terpotong terlalu dekat</span></label>
+            <select id="cfg-feed-lines" class="select-input">
+              <option value="2">2 baris (Hemat)</option>
+              <option value="3">3 baris (Default)</option>
+              <option value="4">4 baris (Lega)</option>
+              <option value="5">5 baris</option>
+              <option value="6">6 baris</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label for="cfg-auto-cut">Potong Otomatis (Auto-Cut)<span class="setting-hint">Matikan untuk RPP02N sobek manual</span></label>
+            <select id="cfg-auto-cut" class="select-input">
+              <option value="off">Mati (Sobek Manual)</option>
+              <option value="on">Aktif (ESC/POS Partial Cut)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label for="cfg-copies">Rangkap Cetak<span class="setting-hint">Jumlah struk per sekali tekan</span></label>
+            <select id="cfg-copies" class="select-input">
+              <option value="1">1 lembar</option>
+              <option value="2">2 lembar (Arsip + Petani)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-actions">
+          <button type="button" class="btn-sec" id="cfg-test-btn">Cetak Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: ZONA 0 PRINT MODE -->
+  <div id="view-print">
+    <section class="workstation-grid" aria-label="Kontrol Cetak Antrian Ciwidey">
+      <article class="queue-panel">
+        <div class="queue-head">
+          <div>
+            <h2>Antrian Umum — Ciwidey</h2>
+            <div class="queue-meta" id="q-meta">Terjadwal Hari 1 (Senin, 07-12-2026): 349 petani</div>
+          </div>
+          <span class="count-pill" id="q-progress">0 / 349</span>
+        </div>
+
+        <div class="token-readout">
+          <div class="token-readout-label">Antrian Siap Cetak</div>
+          <div class="token-readout-code" id="q-next-code">001</div>
+          <div class="token-readout-last" id="q-last-info">Belum ada nomor tercetak hari ini</div>
+        </div>
+
+        <div class="queue-metrics" aria-label="Status Antrian Ciwidey">
+          <div class="qm-cell">
+            <div class="qm-lbl">Dilayani FO</div>
+            <div class="qm-val" id="q-p-serving">--</div>
+          </div>
+          <div class="qm-cell">
+            <div class="qm-lbl">Menunggu</div>
+            <div class="qm-val" id="q-p-waiting">0</div>
+          </div>
+          <div class="qm-cell">
+            <div class="qm-lbl">Tercetak</div>
+            <div class="qm-val" id="q-p-printed">0</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-print-main" id="q-print-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span id="q-print-label">Cetak 001</span>
+        </button>
+
+        <div class="manual-section">
+          <div class="action-row">
+            <button type="button" class="btn-sec" id="q-reprint-btn" disabled>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span id="q-reprint-label">Cetak Ulang Terakhir</span>
+            </button>
+            <button type="button" class="btn-sec" id="q-test-btn">Cetak Test</button>
+          </div>
+
+          <div class="manual-edit-row">
+            <label for="q-manual-input">Edit manual:</label>
+            <button type="button" class="step-btn" id="q-dec" aria-label="Kurangi nomor antrian">-</button>
+            <input type="number" id="q-manual-input" class="num-input" min="1" max="999" value="1">
+            <button type="button" class="step-btn" id="q-inc" aria-label="Tambah nomor antrian">+</button>
+            <button type="button" class="btn-apply" id="q-apply">Atur</button>
+            <button type="button" class="btn-sec btn-danger" id="q-reset" style="flex:0; min-width:auto; min-height:40px; padding:6px 10px;">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="util-panel" aria-label="Pratinjau Tiket Thermal">
+        <h3><span>Pratinjau Struk Thermal</span></h3>
+        <div class="preview-stage">
+          <div id="live-preview-wrap"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="util-panel log-panel" aria-label="Riwayat Cetak Terakhir">
+      <h3>
+        <span>Riwayat Cetak Terakhir (<span id="log-day-label">Hari 1</span>)</span>
+        <button type="button" class="log-reprint-btn" id="clear-log-btn">Bersihkan Log</button>
+      </h3>
+      <div id="log-container"></div>
+    </section>
+  </div>
+
+  <!-- VIEW 2: FO LIVE QUEUE MONITOR & CALLER -->
+  <div id="view-fo" class="hidden">
+    <div class="fo-toolbar">
+      <span class="fo-toolbar-note">Mode panggil antrian tunggal Ciwidey (sinkron otomatis antar perangkat)</span>
+      <div class="controls-bar">
+        <button type="button" class="pill-btn" id="btn-sound-toggle" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span id="sound-toggle-text">Bunyi Panggil: Aktif</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="fo-stage" aria-label="Kontrol Panggil Antrian FO">
+      <article class="queue-panel">
+        <div class="queue-head">
+          <div>
+            <h2>Antrian Umum — Ciwidey</h2>
+            <div class="queue-meta" id="fo-meta">Terjadwal Hari 1 (Senin, 07-12-2026): 349 petani</div>
+          </div>
+          <span class="count-pill" id="fo-progress">0 / 349</span>
+        </div>
+
+        <div class="token-readout">
+          <div class="token-readout-label">Nomor Antrian Sedang Dilayani</div>
+          <div class="token-readout-code" id="fo-serving">BELUM MULAI</div>
+          <div class="token-readout-last" id="fo-called-at">Belum ada panggilan hari ini</div>
+        </div>
+
+        <div class="queue-metrics">
+          <div class="qm-cell">
+            <div class="qm-lbl">Tercetak Terakhir</div>
+            <div class="qm-val" id="fo-last">--</div>
+          </div>
+          <div class="qm-cell">
+            <div class="qm-lbl">Menunggu</div>
+            <div class="qm-val" id="fo-waiting">0</div>
+          </div>
+          <div class="qm-cell">
+            <div class="qm-lbl">Berikutnya Cetak</div>
+            <div class="qm-val" id="fo-next">001</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-print-main" id="fo-call-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <span id="fo-call-label">Panggil Berikutnya (001)</span>
+        </button>
+
+        <div class="manual-section">
+          <div class="manual-edit-row">
+            <label for="fo-serve-input">Atur nomor dilayani:</label>
+            <button type="button" class="step-btn" id="fo-dec" aria-label="Mundur nomor dilayani">-</button>
+            <input type="number" id="fo-serve-input" class="num-input" min="0" max="999" value="0">
+            <button type="button" class="step-btn" id="fo-inc" aria-label="Maju nomor dilayani">+</button>
+            <button type="button" class="btn-apply" id="fo-apply">Atur</button>
+            <button type="button" class="btn-sec btn-danger" id="fo-reset" style="flex:0; min-width:auto; min-height:40px; padding:6px 10px;">Reset</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<div id="print-stage" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const STATE_KEY = "ofi_ciwidey_queue_state_cache_v1";
+  const PREFS_KEY = "ofi_ciwidey_tablet_prefs_v1";
+
+  const DAYS = {
+    1: {
+      dayNo: 1,
+      shortLabel: "Hari 1",
+      dateLabel: "SENIN, 07-12-2026",
+      target: 349,
+      note: "Terjadwal Hari 1 (Senin, 07-12-2026): 349 petani (Registered AAA)",
+    },
+    2: {
+      dayNo: 2,
+      shortLabel: "Hari 2",
+      dateLabel: "SELASA, 08-12-2026",
+      target: 783,
+      note: "Terjadwal Hari 2 (Selasa, 08-12-2026): 783 petani (453 Registered + 330 Unregistered)",
+    },
+  };
+
+  const BLE_KNOWN_SERVICES = [
+    "000018f0-0000-1000-8000-00805f9b34fb",
+    "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+    "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+    "0000ffe0-0000-1000-8000-00805f9b34fb",
+    "0000ae30-0000-1000-8000-00805f9b34fb",
+    "0000ff00-0000-1000-8000-00805f9b34fb",
+    "0000fee7-0000-1000-8000-00805f9b34fb",
+  ];
+
+  const isAndroid = /Android/i.test(navigator.userAgent || "");
+  const isHttp = window.location.protocol.startsWith("http");
+  const isHttps = window.location.protocol === "https:";
+  const apiBase = isHttp ? "" : "http://127.0.0.1:8765";
+
+  function defaultDayQueue() {
+    return { next: 1, last: null, printed: 0, serving: 0, lastCalledAt: null, log: [] };
+  }
+
+  function defaultQueueState() {
+    return {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      activeDay: 1,
+      days: {
+        1: defaultDayQueue(),
+        2: defaultDayQueue(),
+      },
+    };
+  }
+
+  function normalizeQueueState(raw) {
+    const base = defaultQueueState();
+    if (!raw || typeof raw !== "object") return base;
+    if (Number.isInteger(raw.version) && raw.version >= 1) base.version = raw.version;
+    if (typeof raw.updatedAt === "string") base.updatedAt = raw.updatedAt;
+    if (raw.activeDay === 1 || raw.activeDay === 2) base.activeDay = raw.activeDay;
+    for (const d of [1, 2]) {
+      const src = raw.days && (raw.days[d] || raw.days[String(d)]);
+      if (!src || typeof src !== "object") continue;
+      if (Number.isInteger(src.next) && src.next >= 1 && src.next <= 999) base.days[d].next = src.next;
+      if (src.last === null || (Number.isInteger(src.last) && src.last >= 1 && src.last <= 999)) base.days[d].last = src.last;
+      if (Number.isInteger(src.printed) && src.printed >= 0) base.days[d].printed = src.printed;
+      if (Number.isInteger(src.serving) && src.serving >= 0 && src.serving <= 999) base.days[d].serving = src.serving;
+      if (typeof src.lastCalledAt === "string" || src.lastCalledAt === null) base.days[d].lastCalledAt = src.lastCalledAt;
+      if (Array.isArray(src.log)) base.days[d].log = src.log.slice(0, 40);
+    }
+    return base;
+  }
+
+  function defaultPrefs() {
+    return {
+      mode: "print",
+      soundOn: true,
+      printerMode: isAndroid ? "rawbt" : "browser",
+      printerModeUserSet: false,
+      bridgeUrl: !isHttps && isHttp ? window.location.origin : "http://127.0.0.1:8765",
+      paperWidth: 58,
+      fontScale: 3,
+      feedLines: 3,
+      autoCut: false,
+      copies: 1,
+      bleChunkSize: 20,
+    };
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  let state = normalizeQueueState(loadJson(STATE_KEY, null));
+  let prefs = { ...defaultPrefs(), ...(loadJson(PREFS_KEY, {}) || {}) };
+  let isBusy = false;
+  let syncOnline = false;
+  let bridgeReady = false;
+  let bridgePrinterName = "RPP02N";
+  let bleDevice = null;
+  let bleChar = null;
+  let pollInFlight = false;
+
+  function saveLocalState() {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+  }
+
+  function fmtCode(num) {
+    return String(num).padStart(3, "0");
+  }
+
+  function fmtTime(dt) {
+    return dt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  }
+
+  function setStatus(msg, isError = false) {
+    document.getElementById("status-msg").textContent = msg;
+    document.getElementById("status-banner").classList.toggle("error", isError);
+  }
+
+  function playChime() {
+    if (!prefs.soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const now = ctx.currentTime;
+      const notes = [660, 880];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.25);
+      });
+    } catch {}
+  }
+
+  // --- ESC/POS Byte Builder (Ciwidey unified queue — no Desk 1 / Desk 2) ---
+  function asciiBytes(str) {
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      out[i] = code < 128 ? code : 0x20;
+    }
+    return out;
+  }
+
+  function concatBytes(chunks) {
+    const total = chunks.reduce((acc, a) => acc + a.length, 0);
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.length;
+    }
+    return merged;
+  }
+
+  function buildEscPosBytes(codeText, dayNo, dateLabel) {
+    const cols = prefs.paperWidth === 80 ? 48 : 32;
+    const rule = "-".repeat(cols) + "\n";
+    const cutLine = "- - - - POTONG / SOBEK - - - -\n";
+    const scaleMap = { 2: 0x11, 3: 0x22, 4: 0x33 };
+    const scaleByte = scaleMap[prefs.fontScale] || 0x22;
+    const feedCount = Math.max(1, Math.min(8, Number(prefs.feedLines) || 3));
+    const safeDate = String(dateLabel).replace(/[^A-Za-z0-9,.\- ]+/g, "").slice(0, cols);
+
+    const parts = [
+      new Uint8Array([0x1b, 0x40]),        // ESC @ Init
+      new Uint8Array([0x1b, 0x61, 0x01]),  // Center align
+      new Uint8Array([0x1b, 0x45, 0x01]),  // Bold ON
+      asciiBytes("OFI WEST JAVA - PREMI AAA 2025\n\n"),
+      asciiBytes("NOMOR ANTRIAN\n" + rule),
+      new Uint8Array([0x1d, 0x21, scaleByte]),
+      asciiBytes(`${codeText}\n`),
+      new Uint8Array([0x1d, 0x21, 0x00]),
+      asciiBytes(rule + `HARI ${dayNo} - ${safeDate}\nCIWIDEY\n`),
+      new Uint8Array([0x1b, 0x45, 0x00]),
+      asciiBytes("Tunjukkan di Stasiun 1-2\nJangan hilang\n\n" + cutLine + "\n".repeat(feedCount)),
+    ];
+
+    if (prefs.autoCut) {
+      parts.push(new Uint8Array([0x1d, 0x56, 0x42, 0x00]));
+    }
+
+    const single = concatBytes(parts);
+    const copies = prefs.copies === 2 ? 2 : 1;
+    return copies === 2 ? concatBytes([single, single]) : single;
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  // --- Printer Transports ---
+  async function connectBlePrinter() {
+    if (!navigator.bluetooth) {
+      setStatus("Web Bluetooth tidak tersedia di browser ini. Gunakan Chrome di Android (HTTPS) atau pilih RawBT.", true);
+      updateConfigUI();
+      return false;
+    }
+    try {
+      setStatus("Mencari printer Bluetooth (BLE)...");
+      const device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: BLE_KNOWN_SERVICES,
+      });
+      device.addEventListener("gattserverdisconnected", () => {
+        bleChar = null;
+        updateConfigUI();
+        updatePrinterPill();
+      });
+      const server = await device.gatt.connect();
+      const services = await server.getPrimaryServices();
+      let writable = null;
+      for (const svc of services) {
+        const chars = await svc.getCharacteristics();
+        for (const ch of chars) {
+          if (ch.properties.writeWithoutResponse || ch.properties.write) {
+            writable = ch;
+            break;
+          }
+        }
+        if (writable) break;
+      }
+      if (!writable) {
+        device.gatt.disconnect();
+        throw new Error("Printer ini tidak mengekspos layanan cetak BLE. Gunakan mode RawBT (Classic Bluetooth).");
+      }
+      bleDevice = device;
+      bleChar = writable;
+      prefs.printerMode = "ble";
+      prefs.printerModeUserSet = true;
+      savePrefs();
+      updateConfigUI();
+      updatePrinterPill();
+      setStatus(`Terhubung ke printer BLE: ${device.name || "Thermal Printer"}. Siap mencetak.`);
+      return true;
+    } catch (err) {
+      if (err && err.name === "NotFoundError") {
+        setStatus("Pemilihan printer BLE dibatalkan.");
+      } else {
+        setStatus(`Gagal koneksi BLE: ${err?.message || err}`, true);
+      }
+      return false;
+    }
+  }
+
+  function disconnectBlePrinter() {
+    try {
+      if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+        bleDevice.gatt.disconnect();
+      }
+    } catch {}
+    bleDevice = null;
+    bleChar = null;
+    updateConfigUI();
+    updatePrinterPill();
+    setStatus("Koneksi printer BLE diputus.");
+  }
+
+  async function sendViaBle(bytes) {
+    if (!bleDevice || !bleDevice.gatt || !bleDevice.gatt.connected || !bleChar) {
+      const ok = await connectBlePrinter();
+      if (!ok || !bleChar) throw new Error("Printer BLE belum terhubung.");
+    }
+    const chunkSize = Math.max(20, Math.min(240, Number(prefs.bleChunkSize) || 20));
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      const slice = bytes.slice(i, i + chunkSize);
+      if (bleChar.properties.writeWithoutResponse && bleChar.writeValueWithoutResponse) {
+        await bleChar.writeValueWithoutResponse(slice);
+      } else {
+        await bleChar.writeValue(slice);
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  }
+
+  function sendViaRawBT(bytes) {
+    const b64 = bytesToBase64(bytes);
+    const link = document.createElement("a");
+    link.href = `rawbt:base64,${b64}`;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => link.remove(), 300);
+  }
+
+  async function probeBridge(announce = false) {
+    const base = (prefs.bridgeUrl || "").replace(/\/+$/, "");
+    const diag = document.getElementById("bridge-diag-text");
+    if (!base) {
+      bridgeReady = false;
+      if (diag) diag.textContent = "Masukkan alamat URL server laptop (contoh: http://192.168.x.x:8765).";
+      updatePrinterPill();
+      return false;
+    }
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1400);
+      const resp = await fetch(`${base}/api/status`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = await resp.json();
+      if (resp.ok && data.ok) {
+        bridgeReady = true;
+        bridgePrinterName = data.printer || "RPP02N";
+        if (!prefs.printerModeUserSet) {
+          prefs.printerMode = "bridge";
+          savePrefs();
+        }
+        if (diag) diag.textContent = `Terhubung: ${bridgePrinterName} siap cetak (${data.lanUrl || base}).`;
+        if (announce) setStatus(`Bridge terhubung ke ${bridgePrinterName} (${base}).`);
+        updateConfigUI();
+        updatePrinterPill();
+        return true;
+      }
+      throw new Error(data.detail || "Printer tidak tersedia");
+    } catch (err) {
+      bridgeReady = false;
+      if (diag) diag.textContent = `Bridge tidak terjangkau di ${base} (${err?.message || "offline"}).`;
+      if (announce) setStatus(`Server Bridge di ${base} tidak merespons. Cek Start_Ciwidey_Thermal_App.bat atau gunakan RawBT/BLE.`, true);
+      updatePrinterPill();
+      return false;
+    }
+  }
+
+  async function dispatchThermalPrint(codeText) {
+    const dayCfg = DAYS[state.activeDay];
+    const mode = prefs.printerMode;
+
+    if (mode === "rawbt") {
+      const payload = buildEscPosBytes(codeText, dayCfg.dayNo, dayCfg.dateLabel);
+      sendViaRawBT(payload);
+      return `RawBT (${prefs.paperWidth}mm)`;
+    }
+
+    if (mode === "ble") {
+      const payload = buildEscPosBytes(codeText, dayCfg.dayNo, dayCfg.dateLabel);
+      await sendViaBle(payload);
+      return `BLE ${bleDevice?.name || "Printer"}`;
+    }
+
+    if (mode === "bridge") {
+      const base = (prefs.bridgeUrl || "").replace(/\/+$/, "");
+      const resp = await fetch(`${base}/api/print`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: codeText,
+          dayNo: dayCfg.dayNo,
+          dateLabel: dayCfg.dateLabel,
+          paperWidth: prefs.paperWidth,
+          fontScale: prefs.fontScale,
+          feedLines: prefs.feedLines,
+          autoCut: prefs.autoCut,
+          copies: prefs.copies,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+      bridgeReady = true;
+      bridgePrinterName = data.printer || bridgePrinterName;
+      return `Bridge ${bridgePrinterName}`;
+    }
+
+    // Browser print fallback
+    const stage = document.getElementById("print-stage");
+    const singleMarkup = buildTicketHTML(codeText, state.activeDay);
+    stage.innerHTML = prefs.copies === 2 ? singleMarkup + singleMarkup : singleMarkup;
+    window.print();
+    return "Browser Print";
+  }
+
+  // --- Shared Queue State Sync (/api/state) ---
+  function updateSyncPill(online, storageName = "") {
+    syncOnline = online;
+    const pill = document.getElementById("btn-sync-status");
+    const txt = document.getElementById("sync-status-text");
+    pill.classList.remove("live", "warn");
+    if (online) {
+      pill.classList.add("live");
+      txt.textContent = storageName === "memory" ? "Sinkron Live" : "Sinkron Live";
+    } else {
+      pill.classList.add("warn");
+      txt.textContent = "Offline (Lokal)";
+    }
+  }
+
+  async function pullSharedState(announce = false) {
+    if (pollInFlight) return;
+    pollInFlight = true;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      const resp = await fetch(`${apiBase}/api/state`, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = await resp.json();
+      if (resp.ok && data.ok && data.state) {
+        const incoming = normalizeQueueState(data.state);
+        const changed = incoming.version !== state.version || incoming.updatedAt !== state.updatedAt;
+        state = incoming;
+        saveLocalState();
+        updateSyncPill(true, data.storage || "");
+        if (changed) render();
+        if (announce) setStatus(`Antrian tersinkronisasi (versi #${state.version}).`);
+      } else {
+        updateSyncPill(false);
+      }
+    } catch {
+      updateSyncPill(false);
+      if (announce) setStatus("Tidak dapat menjangkau server antrian — menggunakan data lokal di perangkat ini.", true);
+    } finally {
+      pollInFlight = false;
+    }
+  }
+
+  function applyLocalActionFallback(payload) {
+    const action = payload.action;
+    const d = payload.day ?? state.activeDay;
+    const ds = state.days[d];
+    const timeStr = fmtTime(new Date());
+    const out = {};
+
+    if (action === "set_day") {
+      state.activeDay = d;
+    } else if (action === "clear_log") {
+      ds.log = [];
+    } else if (action === "issue") {
+      const num = ds.next;
+      const code = fmtCode(num);
+      ds.last = num;
+      ds.printed += 1;
+      ds.next = Math.min(999, num + 1);
+      ds.log.unshift({ num, code, kind: "new", time: timeStr });
+      ds.log = ds.log.slice(0, 40);
+      out.issuedNum = num;
+      out.code = code;
+    } else if (action === "reprint_log") {
+      const code = fmtCode(payload.num);
+      ds.log.unshift({ num: payload.num, code, kind: "reprint", time: timeStr });
+      ds.log = ds.log.slice(0, 40);
+      out.code = code;
+    } else if (action === "set_next") {
+      ds.next = payload.value;
+    } else if (action === "call_next") {
+      ds.serving = Math.min(999, ds.serving + 1);
+      ds.lastCalledAt = timeStr;
+      out.serving = ds.serving;
+      out.code = fmtCode(ds.serving);
+    } else if (action === "set_serving") {
+      ds.serving = payload.value;
+      ds.lastCalledAt = payload.value > 0 ? timeStr : null;
+      out.serving = payload.value;
+    } else if (action === "reset_queue") {
+      if (payload.scope === "serving") {
+        ds.serving = 0;
+        ds.lastCalledAt = null;
+      } else {
+        state.days[d] = defaultDayQueue();
+      }
+    }
+    state.version += 1;
+    state.updatedAt = new Date().toISOString();
+    saveLocalState();
+    return out;
+  }
+
+  async function mutateSharedState(payload) {
+    const reqBody = { ...payload, time: fmtTime(new Date()) };
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      const resp = await fetch(`${apiBase}/api/state`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(reqBody),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      state = normalizeQueueState(data.state);
+      saveLocalState();
+      updateSyncPill(true, data.storage || "");
+      return { ...data, offline: false };
+    } catch {
+      updateSyncPill(false);
+      const localRes = applyLocalActionFallback(reqBody);
+      return { ok: true, ...localRes, offline: true };
+    }
+  }
+
+  // --- Ticket HTML Markup (Ciwidey, no desk badge) ---
+  function buildTicketHTML(codeText, dayNo) {
+    const dayCfg = DAYS[dayNo];
+    const widthCls = prefs.paperWidth === 80 ? "width-80" : "";
+    const scaleCls = prefs.fontScale === 2 ? "scale-2" : prefs.fontScale === 4 ? "scale-4" : "";
+    return `
+      <div class="thermal-ticket ${widthCls}">
+        <div class="tt-org">OFI WEST JAVA &bull; PREMI AAA 2025</div>
+        <div class="tt-lbl">NOMOR ANTRIAN</div>
+        <div class="tt-code ${scaleCls}">${codeText}</div>
+        <div class="tt-meta">HARI ${dayCfg.dayNo} &bull; ${dayCfg.dateLabel} &bull; CIWIDEY</div>
+        <div class="tt-note">Tunjukkan di Stasiun 1&ndash;2 &bull; Jangan hilang</div>
+        <div class="tt-cut">- - - - - - - POTONG / SOBEK - - - - - - -</div>
+      </div>
+    `;
+  }
+
+  function applyPaperWidthCSS() {
+    const w = prefs.paperWidth;
+    document.documentElement.style.setProperty("--ticket-width", `${w}mm`);
+    document.getElementById("dynamic-page-size").textContent = `@page { size: ${w}mm 50mm; margin: 0; }`;
+  }
+
+  function updatePrinterPill() {
+    const txt = document.getElementById("printer-pill-text");
+    const mode = prefs.printerMode;
+    if (mode === "rawbt") {
+      txt.textContent = `Printer: RawBT (${prefs.paperWidth}mm)`;
+    } else if (mode === "ble") {
+      const name = bleDevice && bleDevice.gatt && bleDevice.gatt.connected ? (bleDevice.name || "BLE Siap") : "BLE Belum Terhubung";
+      txt.textContent = `Printer: ${name}`;
+    } else if (mode === "bridge") {
+      txt.textContent = bridgeReady ? `Bridge: ${bridgePrinterName}` : "Bridge: Belum Aktif";
+    } else {
+      txt.textContent = `Browser Print (${prefs.paperWidth}mm)`;
+    }
+  }
+
+  function updateConfigUI() {
+    document.querySelectorAll(".conn-opt").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.conn === prefs.printerMode));
+    });
+    for (const m of ["rawbt", "ble", "bridge", "browser"]) {
+      document.getElementById(`conn-detail-${m}`).classList.toggle("hidden", prefs.printerMode !== m);
+    }
+
+    document.getElementById("cfg-paper-width").value = String(prefs.paperWidth);
+    document.getElementById("cfg-font-scale").value = String(prefs.fontScale);
+    document.getElementById("cfg-feed-lines").value = String(prefs.feedLines);
+    document.getElementById("cfg-auto-cut").value = prefs.autoCut ? "on" : "off";
+    document.getElementById("cfg-copies").value = String(prefs.copies);
+    document.getElementById("cfg-ble-chunk").value = String(prefs.bleChunkSize);
+
+    const bridgeInput = document.getElementById("cfg-bridge-url");
+    if (document.activeElement !== bridgeInput) bridgeInput.value = prefs.bridgeUrl;
+
+    const bleConnected = Boolean(bleDevice && bleDevice.gatt && bleDevice.gatt.connected && bleChar);
+    document.getElementById("ble-status-line").textContent = bleConnected
+      ? `Terhubung ke printer BLE: ${bleDevice.name || "Thermal Printer"} (siap cetak).`
+      : "Belum terhubung ke printer BLE. Klik Hubungkan untuk memilih printer Bluetooth dari Chrome Android.";
+    document.getElementById("btn-ble-disconnect").classList.toggle("hidden", !bleConnected);
+    document.getElementById("ble-unsupported-warn").classList.toggle("hidden", Boolean(navigator.bluetooth));
+
+    const showMixedWarn = isHttps && /^http:\/\//i.test(prefs.bridgeUrl || "");
+    document.getElementById("bridge-mixed-warn").classList.toggle("hidden", !showMixedWarn);
+    updatePrinterPill();
+  }
+
+  function render() {
+    const d = state.activeDay;
+    const dayCfg = DAYS[d];
+    const ds = state.days[d];
+
+    document.getElementById("btn-day1").setAttribute("aria-pressed", String(d === 1));
+    document.getElementById("btn-day2").setAttribute("aria-pressed", String(d === 2));
+    document.getElementById("mode-print-btn").setAttribute("aria-pressed", String(prefs.mode === "print"));
+    document.getElementById("mode-fo-btn").setAttribute("aria-pressed", String(prefs.mode === "fo"));
+    document.getElementById("view-print").classList.toggle("hidden", prefs.mode !== "print");
+    document.getElementById("view-fo").classList.toggle("hidden", prefs.mode !== "fo");
+    document.getElementById("shortcut-hint").classList.toggle("hidden", prefs.mode !== "print");
+    document.getElementById("log-day-label").textContent = dayCfg.shortLabel;
+
+    const soundBtn = document.getElementById("btn-sound-toggle");
+    soundBtn.setAttribute("aria-pressed", String(prefs.soundOn));
+    document.getElementById("sound-toggle-text").textContent = prefs.soundOn ? "Bunyi Panggil: Aktif" : "Bunyi Panggil: Senyap";
+
+    applyPaperWidthCSS();
+    updateConfigUI();
+
+    const nextCode = fmtCode(ds.next);
+    const lastCode = ds.last !== null ? fmtCode(ds.last) : "--";
+    const serveCode = ds.serving > 0 ? fmtCode(ds.serving) : "--";
+    const waiting = ds.last !== null ? Math.max(0, ds.last - ds.serving) : 0;
+    const target = dayCfg.target;
+
+    // Top summary chip
+    document.getElementById("sum-serve").textContent = serveCode;
+    document.getElementById("sum-last").textContent = lastCode;
+
+    // Print View panel
+    document.getElementById("q-meta").textContent = dayCfg.note;
+    document.getElementById("q-progress").textContent = `${ds.printed} / ${target}`;
+    document.getElementById("q-next-code").textContent = nextCode;
+    document.getElementById("q-print-label").textContent = `Cetak ${nextCode}`;
+    document.getElementById("q-p-serving").textContent = serveCode;
+    const pWaitEl = document.getElementById("q-p-waiting");
+    pWaitEl.textContent = String(waiting);
+    pWaitEl.classList.toggle("waiting-hot", waiting > 0);
+    document.getElementById("q-p-printed").textContent = String(ds.printed);
+
+    const inputEl = document.getElementById("q-manual-input");
+    if (document.activeElement !== inputEl) inputEl.value = ds.next;
+
+    const lastInfo = document.getElementById("q-last-info");
+    const reprintBtn = document.getElementById("q-reprint-btn");
+    const reprintLbl = document.getElementById("q-reprint-label");
+    if (ds.last !== null) {
+      lastInfo.textContent = `Terakhir dicetak: ${lastCode}`;
+      reprintBtn.disabled = false;
+      reprintLbl.textContent = `Cetak Ulang ${lastCode}`;
+    } else {
+      lastInfo.textContent = "Belum ada nomor tercetak hari ini";
+      reprintBtn.disabled = true;
+      reprintLbl.textContent = "Cetak Ulang Terakhir";
+    }
+
+    // FO Caller View panel
+    document.getElementById("fo-meta").textContent = dayCfg.note;
+    document.getElementById("fo-progress").textContent = `${ds.serving} / ${target}`;
+    document.getElementById("fo-serving").textContent = ds.serving > 0 ? serveCode : "BELUM MULAI";
+    document.getElementById("fo-called-at").textContent = ds.lastCalledAt
+      ? `Dipanggil pukul ${ds.lastCalledAt}`
+      : "Belum ada panggilan hari ini";
+    document.getElementById("fo-last").textContent = lastCode;
+    const foWaitEl = document.getElementById("fo-waiting");
+    foWaitEl.textContent = String(waiting);
+    foWaitEl.classList.toggle("waiting-hot", waiting > 0);
+    document.getElementById("fo-next").textContent = nextCode;
+
+    const nextCallCode = fmtCode(Math.min(999, ds.serving + 1));
+    document.getElementById("fo-call-label").textContent = `Panggil Berikutnya (${nextCallCode})`;
+    const foInput = document.getElementById("fo-serve-input");
+    if (document.activeElement !== foInput) foInput.value = ds.serving;
+
+    // Live preview
+    const ticketMarkup = buildTicketHTML(nextCode, d);
+    document.getElementById("live-preview-wrap").innerHTML = ticketMarkup;
+    if (!isBusy) {
+      document.getElementById("print-stage").innerHTML = ticketMarkup;
+    }
+
+    // Print log
+    const logContainer = document.getElementById("log-container");
+    if (!ds.log.length) {
+      logContainer.innerHTML = '<div class="log-empty">Belum ada tiket yang dicetak pada hari ini.</div>';
+    } else {
+      const rows = ds.log.slice(0, 15).map((entry) => {
+        const badge = entry.kind === "reprint"
+          ? '<span class="log-tag reprint">Cetak Ulang</span>'
+          : '<span class="log-tag">Baru</span>';
+        return `
+          <tr>
+            <td class="log-code">${entry.code}</td>
+            <td>${badge}</td>
+            <td>${entry.time}</td>
+            <td style="text-align:right;">
+              <button type="button" class="log-reprint-btn" data-reprint-num="${entry.num}">Cetak Ulang</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      logContainer.innerHTML = `
+        <table class="log-table">
+          <thead><tr><th>Nomor</th><th>Status</th><th>Waktu</th><th style="text-align:right;">Aksi</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+  }
+
+  // --- Core Actions ---
+  async function printNext() {
+    if (isBusy) return;
+    isBusy = true;
+    const btn = document.getElementById("q-print-btn");
+    btn.disabled = true;
+
+    try {
+      const res = await mutateSharedState({ action: "issue", day: state.activeDay });
+      const issuedCode = res.code || fmtCode(state.days[state.activeDay].last || 1);
+      render();
+
+      try {
+        const via = await dispatchThermalPrint(issuedCode);
+        const nextReady = fmtCode(state.days[state.activeDay].next);
+        const syncNote = res.offline ? " (offline/lokal)" : "";
+        setStatus(`Nomor ${issuedCode} dicetak via ${via}${syncNote} — berikutnya siap: ${nextReady}.`);
+      } catch (printErr) {
+        setStatus(`Nomor ${issuedCode} tercatat di antrian, tetapi cetak gagal (${printErr?.message || printErr}). Perbaiki printer lalu klik "Cetak Ulang ${issuedCode}".`, true);
+      }
+    } finally {
+      isBusy = false;
+      btn.disabled = false;
+      render();
+    }
+  }
+
+  async function reprintSpecific(num) {
+    if (isBusy || !Number.isInteger(num) || num < 1) return;
+    isBusy = true;
+    const code = fmtCode(num);
+    try {
+      const via = await dispatchThermalPrint(code);
+      await mutateSharedState({ action: "reprint_log", day: state.activeDay, num });
+      render();
+      setStatus(`Cetak ulang ${code} via ${via} selesai — nomor berikutnya tetap ${fmtCode(state.days[state.activeDay].next)}.`);
+    } catch (err) {
+      setStatus(`Gagal cetak ulang ${code}: ${err?.message || err}`, true);
+    } finally {
+      isBusy = false;
+      render();
+    }
+  }
+
+  async function printTest() {
+    if (isBusy) return;
+    isBusy = true;
+    const code = "TEST";
+    try {
+      const via = await dispatchThermalPrint(code);
+      setStatus(`Struk test Ciwidey dikirim via ${via} — nomor antrian asli tidak berubah.`);
+    } catch (err) {
+      setStatus(`Gagal cetak test: ${err?.message || err}`, true);
+    } finally {
+      isBusy = false;
+      render();
+    }
+  }
+
+  async function setManualNext(rawVal) {
+    const parsed = parseInt(String(rawVal), 10);
+    if (Number.isNaN(parsed) || parsed < 1 || parsed > 999) {
+      setStatus("Masukkan nomor antrian antara 1 sampai 999.", true);
+      render();
+      return;
+    }
+    await mutateSharedState({ action: "set_next", day: state.activeDay, value: parsed });
+    render();
+    setStatus(`Nomor siap cetak diatur ke ${fmtCode(parsed)}.`);
+  }
+
+  async function callNextServing() {
+    if (isBusy) return;
+    isBusy = true;
+    try {
+      const res = await mutateSharedState({ action: "call_next", day: state.activeDay });
+      playChime();
+      render();
+      setStatus(`Memanggil nomor antrian ${res.code || fmtCode(state.days[state.activeDay].serving)}.`);
+    } finally {
+      isBusy = false;
+    }
+  }
+
+  async function setManualServing(rawVal) {
+    const parsed = parseInt(String(rawVal), 10);
+    if (Number.isNaN(parsed) || parsed < 0 || parsed > 999) {
+      setStatus("Masukkan nomor dilayani antara 0 sampai 999.", true);
+      render();
+      return;
+    }
+    await mutateSharedState({ action: "set_serving", day: state.activeDay, value: parsed });
+    if (parsed > 0) playChime();
+    render();
+    setStatus(`Nomor sedang dilayani diatur ke ${parsed > 0 ? fmtCode(parsed) : "BELUM MULAI"}.`);
+  }
+
+  async function resetQueue(scope = "all") {
+    const d = state.activeDay;
+    const msg = scope === "serving"
+      ? `Reset nomor sedang dilayani Ciwidey (Hari ${d}) ke belum mulai?`
+      : `Reset seluruh antrian Ciwidey (Hari ${d}) kembali ke 001?`;
+    if (!window.confirm(msg)) return;
+    await mutateSharedState({ action: "reset_queue", day: d, scope });
+    render();
+    setStatus(scope === "serving"
+      ? `Nomor dilayani Hari ${d} di-reset.`
+      : `Antrian Ciwidey Hari ${d} di-reset ke 001.`);
+  }
+
+  // --- Wire UI Events ---
+  document.getElementById("btn-sync-status").addEventListener("click", () => pullSharedState(true));
+
+  const configPanel = document.getElementById("printer-config-panel");
+  const configBtn = document.getElementById("btn-printer-config");
+  function toggleConfig(force) {
+    const open = typeof force === "boolean" ? force : configPanel.classList.contains("hidden");
+    configPanel.classList.toggle("hidden", !open);
+    configBtn.setAttribute("aria-expanded", String(open));
+    if (open) updateConfigUI();
+  }
+  configBtn.addEventListener("click", () => toggleConfig());
+  document.getElementById("btn-close-config").addEventListener("click", () => toggleConfig(false));
+
+  document.querySelectorAll(".conn-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      prefs.printerMode = btn.dataset.conn;
+      prefs.printerModeUserSet = true;
+      savePrefs();
+      updateConfigUI();
+      if (prefs.printerMode === "bridge") probeBridge(false);
+    });
+  });
+
+  document.getElementById("btn-ble-connect").addEventListener("click", () => connectBlePrinter());
+  document.getElementById("btn-ble-disconnect").addEventListener("click", () => disconnectBlePrinter());
+  document.getElementById("cfg-ble-chunk").addEventListener("change", (ev) => {
+    prefs.bleChunkSize = parseInt(ev.target.value, 10) || 20;
+    savePrefs();
+  });
+
+  document.getElementById("cfg-bridge-url").addEventListener("change", (ev) => {
+    prefs.bridgeUrl = ev.target.value.trim();
+    savePrefs();
+    updateConfigUI();
+  });
+  document.getElementById("btn-bridge-test").addEventListener("click", () => {
+    prefs.bridgeUrl = document.getElementById("cfg-bridge-url").value.trim();
+    savePrefs();
+    probeBridge(true);
+  });
+
+  document.getElementById("cfg-paper-width").addEventListener("change", (ev) => {
+    prefs.paperWidth = parseInt(ev.target.value, 10) === 80 ? 80 : 58;
+    savePrefs();
+    render();
+    setStatus(`Lebar kertas diatur ke ${prefs.paperWidth}mm.`);
+  });
+  document.getElementById("cfg-font-scale").addEventListener("change", (ev) => {
+    prefs.fontScale = parseInt(ev.target.value, 10) || 3;
+    savePrefs();
+    render();
+  });
+  document.getElementById("cfg-feed-lines").addEventListener("change", (ev) => {
+    prefs.feedLines = parseInt(ev.target.value, 10) || 3;
+    savePrefs();
+  });
+  document.getElementById("cfg-auto-cut").addEventListener("change", (ev) => {
+    prefs.autoCut = ev.target.value === "on";
+    savePrefs();
+  });
+  document.getElementById("cfg-copies").addEventListener("change", (ev) => {
+    prefs.copies = parseInt(ev.target.value, 10) === 2 ? 2 : 1;
+    savePrefs();
+  });
+  document.getElementById("cfg-test-btn").addEventListener("click", () => printTest());
+
+  // Day switcher
+  document.getElementById("btn-day1").addEventListener("click", async () => {
+    await mutateSharedState({ action: "set_day", day: 1 });
+    render();
+    setStatus("Berpindah ke Hari 1 Ciwidey (Senin, 07-12-2026).");
+  });
+  document.getElementById("btn-day2").addEventListener("click", async () => {
+    await mutateSharedState({ action: "set_day", day: 2 });
+    render();
+    setStatus("Berpindah ke Hari 2 Ciwidey (Selasa, 08-12-2026).");
+  });
+
+  // Mode switcher (per device)
+  document.getElementById("mode-print-btn").addEventListener("click", () => {
+    prefs.mode = "print";
+    savePrefs();
+    render();
+  });
+  document.getElementById("mode-fo-btn").addEventListener("click", () => {
+    prefs.mode = "fo";
+    savePrefs();
+    render();
+  });
+
+  document.getElementById("btn-sound-toggle").addEventListener("click", () => {
+    prefs.soundOn = !prefs.soundOn;
+    savePrefs();
+    render();
+    if (prefs.soundOn) playChime();
+  });
+
+  // Print controls
+  document.getElementById("q-print-btn").addEventListener("click", () => printNext());
+  document.getElementById("q-reprint-btn").addEventListener("click", () => {
+    reprintSpecific(state.days[state.activeDay].last);
+  });
+  document.getElementById("q-test-btn").addEventListener("click", () => printTest());
+  document.getElementById("q-dec").addEventListener("click", () => {
+    setManualNext(Math.max(1, state.days[state.activeDay].next - 1));
+  });
+  document.getElementById("q-inc").addEventListener("click", () => {
+    setManualNext(Math.min(999, state.days[state.activeDay].next + 1));
+  });
+  document.getElementById("q-apply").addEventListener("click", () => {
+    setManualNext(document.getElementById("q-manual-input").value);
+  });
+  document.getElementById("q-manual-input").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") { ev.preventDefault(); setManualNext(ev.target.value); }
+  });
+  document.getElementById("q-reset").addEventListener("click", () => resetQueue("all"));
+
+  // FO caller controls
+  document.getElementById("fo-call-btn").addEventListener("click", () => callNextServing());
+  document.getElementById("fo-dec").addEventListener("click", () => {
+    setManualServing(Math.max(0, state.days[state.activeDay].serving - 1));
+  });
+  document.getElementById("fo-inc").addEventListener("click", () => {
+    setManualServing(Math.min(999, state.days[state.activeDay].serving + 1));
+  });
+  document.getElementById("fo-apply").addEventListener("click", () => {
+    setManualServing(document.getElementById("fo-serve-input").value);
+  });
+  document.getElementById("fo-serve-input").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") { ev.preventDefault(); setManualServing(ev.target.value); }
+  });
+  document.getElementById("fo-reset").addEventListener("click", () => resetQueue("serving"));
+
+  // Log reprint & clear
+  document.getElementById("log-container").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-reprint-num]");
+    if (!btn) return;
+    const num = parseInt(btn.getAttribute("data-reprint-num"), 10);
+    reprintSpecific(num);
+  });
+
+  document.getElementById("clear-log-btn").addEventListener("click", async () => {
+    const d = state.activeDay;
+    if (!state.days[d].log.length) return;
+    await mutateSharedState({ action: "clear_log", day: d });
+    render();
+    setStatus(`Riwayat cetak Hari ${d} dibersihkan.`);
+  });
+
+  // Keyboard shortcuts (Space or Enter prints next when not typing/focused on a button)
+  document.addEventListener("keydown", (ev) => {
+    if (prefs.mode !== "print") return;
+    const tag = ev.target && ev.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.key === " " || ev.key === "Enter") {
+      ev.preventDefault();
+      printNext();
+    }
+  });
+
+  // Live polling across devices every 2.5s
+  setInterval(() => {
+    if (document.visibilityState === "visible" && !isBusy) {
+      pullSharedState(false);
+    }
+  }, 2500);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") pullSharedState(false);
+  });
+
+  render();
+  pullSharedState(false);
+  if (!isHttps) probeBridge(false);
+})();
+</script>
+</body>
+</html>

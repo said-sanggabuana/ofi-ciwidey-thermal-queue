@@ -1,0 +1,45 @@
+========================================================================
+  PANDUAN OPERATOR — ANTRIAN THERMAL CIWIDEY (PREMI AAA 2025)
+  Antrian Tunggal (001–999, Tanpa Meja 1 / Meja 2) | Printer RPP02N
+========================================================================
+
+JADWAL DISTRIBUSI CIWIDEY:
+  - Hari 1 (Senin,  07-12-2026): 349 petani (Registered AAA)
+  - Hari 2 (Selasa, 08-12-2026): 783 petani (453 Registered + 330 Unregistered)
+
+------------------------------------------------------------------------
+1. SETUP TABLET ZONA 0 (CETAK STRUK KE PRINTER THERMAL RPP02N)
+------------------------------------------------------------------------
+  a. Buka URL aplikasi Render di Chrome Tablet Android (atau URL LAN
+     laptop jika memakai mode offline).
+  b. Pastikan indikator kanan atas hijau: "Sinkron Live".
+  c. Klik tombol "Printer: ..." di kanan atas untuk membuka Konfigurasi
+     Printer Thermal.
+  d. Pilih metode koneksi sesuai printer RPP02N:
+     - OPSI UTAMA (Rekomendasi RPP02N): "Bluetooth Android (RawBT)"
+       1) Nyalakan RPP02N, pair lewat Pengaturan Bluetooth tablet
+          (PIN biasanya 0000 atau 1234).
+       2) Pasang aplikasi gratis "RawBT Print Service" di Play Store.
+       3) Buka RawBT -> Settings -> Connection: Bluetooth -> pilih RPP02N.
+       4) Kembali ke browser -> klik "Cetak Test" untuk uji cetak.
+     - OPSI TANPA APLIKASI (Khusus printer BLE): "Web Bluetooth (BLE)"
+       Klik "Hubungkan Printer BLE" di Chrome Android lalu pilih printer.
+     - OPSI CADANGAN: "Browser Print / Sistem" atau "Server Laptop Wi-Fi".
+  e. Pilih Hari 1 (07 Des) atau Hari 2 (08 Des), lalu tekan "Cetak 001".
+
+------------------------------------------------------------------------
+2. SETUP TABLET FO (PANTAU & PANGGIL ANTRIAN)
+------------------------------------------------------------------------
+  a. Buka URL aplikasi di tablet FO.
+  b. Pilih tab "FO Panggil Antrian".
+  c. Klik "Panggil Berikutnya" setiap selesai melayani satu petani
+     (atau gunakan tombol [-] / [+] / "Atur" untuk penyesuaian manual).
+
+------------------------------------------------------------------------
+3. MODE CADANGAN OFFLINE (TANPA INTERNET — LAPTOP + HOTSPOT)
+------------------------------------------------------------------------
+  - Klik ganda Start_Ciwidey_Thermal_App.bat di laptop yang tersambung
+    Bluetooth RPP02N.
+  - Catat alamat [TABLET] http://<IP-Laptop>:8765/ yang tampil di layar
+    hitam, lalu buka alamat itu di tablet pada Wi-Fi/Hotspot yang sama.
+========================================================================
